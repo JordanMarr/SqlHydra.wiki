@@ -100,3 +100,70 @@ let getProductsAndCategories(conn: SqlConnection) = task {
 If you want to use a different ADO.NET provider, you can override the generated IDataReader by specifying an optional fully qualified IDataReader type.
 (The wizard will prompt you for this if you choose to not accept the default.)
 
+## Recommended Data Library?
+
+* SqlHydra.Query is made to complement SqlHydra.* generated types and data readers.
+* Or you can use any [ADO.NET](#adonet) library that returns an `IDataReader` with the SqlHydra generated readers.* 
+* If you like to meticulously craft your SQL by hand, then [Donald](#donald) with the SqlHydra generated `HydraReader` pairs very well together.
+* If you want to use only the generated types, then [Dapper.FSharp](#dapperfsharp) is a great fit since Dapper uses reflection out of the box to transform `IDataReader` query results into your generated entity records.
+
+### SqlHydra.Query
+[Examples of using SqlHydra generated records and data readers with SqlHydra.Query](#sqlhydraquery-).
+
+### ADO.NET
+[Examples of using SqlHydra generated records and data readers with ADO.NET](https://github.com/JordanMarr/SqlHydra/blob/main/src/SampleApp/ReaderExample.fs).
+
+### Donald
+[Examples of using SqlHydra generated records and data readers with Donald](https://github.com/JordanMarr/SqlHydra/blob/main/src/SampleApp/DonaldExample.fs).
+
+### Dapper.FSharp
+[Examples of using SqlHydra generated records with Dapper.FSharp](https://github.com/JordanMarr/SqlHydra/blob/main/src/SampleApp/DapperFSharpExample.fs).
+
+After creating SqlHydra, I was trying to find the perfect ORM to complement SqlHyda's generated records.
+Ideally, I wanted to find a library with 
+- First-class support for F# records, option types, etc.
+- LINQ queries (to take advantage of strongly typed SqlHydra generated records)
+
+[FSharp.Dapper](https://github.com/Dzoukr/Dapper.FSharp) met the first critera with flying colors. 
+As the name suggests, Dapper.FSharp was written specifically for F# with simplicity and ease-of-use as the driving design priorities.
+FSharp.Dapper features custom F# Computation Expressions for selecting, inserting, updating and deleting, and support for F# Option types and records.
+
+If only it had Linq queries, it would be the perfect complement to SqlHydra...
+
+So I submitted a [PR](https://github.com/Dzoukr/Dapper.FSharp/pull/26) to Dapper.FSharp that adds Linq query expressions (now in v2.0+)!
+
+Between the two, you can have strongly typed access to your database:
+
+```fsharp
+module SampleApp.DapperFSharpExample
+open System.Data
+open Microsoft.Data.SqlClient
+open Dapper.FSharp.LinqBuilders
+open Dapper.FSharp.MSSQL
+open SampleApp.AdventureWorks // Generated Types
+
+Dapper.FSharp.OptionTypes.register()
+    
+// Tables
+let customerTable =         table<Customer>         |> inSchema (nameof SalesLT)
+let customerAddressTable =  table<CustomerAddress>  |> inSchema (nameof SalesLT)
+let addressTable =          table<SalesLT.Address>  |> inSchema (nameof SalesLT)
+
+let getAddressesForCity(conn: IDbConnection) (city: string) = 
+    select {
+        for a in addressTable do
+        where (a.City = city)
+    } 
+    |> conn.SelectAsync<SalesLT.Address>
+    
+let getCustomersWithAddresses(conn: IDbConnection) =
+    select {
+        for c in customerTable do
+        leftJoin ca in customerAddressTable on (c.CustomerID = ca.CustomerID)
+        leftJoin a  in addressTable on (ca.AddressID = a.AddressID)
+        where (isIn c.CustomerID [30018;29545;29954;29897;29503;29559])
+        orderBy c.CustomerID
+    } 
+    |> conn.SelectAsyncOption<Customer, CustomerAddress, Address>
+
+```
