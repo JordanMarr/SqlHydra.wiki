@@ -1,4 +1,3 @@
-## Data Readers
 Using the "generate data readers" option will generate a special `HydraReader` class that will provide strongly typed readers for each table in a given database schema. 
 
 Generated data readers work in tandem with SqlHydra.Query, but they can also be used on their own with any query provider that returns an `IDataReader`. This section will cover using the generated readers on their own.
