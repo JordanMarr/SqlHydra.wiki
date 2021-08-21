@@ -108,7 +108,7 @@ If you want to use a different ADO.NET provider, you can override the generated 
 * If you want to use only the generated types, then [Dapper.FSharp](#dapperfsharp) is a great fit since Dapper uses reflection out of the box to transform `IDataReader` query results into your generated entity records.
 
 ### SqlHydra.Query
-[Examples of using SqlHydra generated records and data readers with SqlHydra.Query](#sqlhydraquery-).
+[Examples of using SqlHydra generated records and data readers with SqlHydra.Query](https://github.com/JordanMarr/SqlHydra#sqlhydraquery-).
 
 ### ADO.NET
 [Examples of using SqlHydra generated records and data readers with ADO.NET](https://github.com/JordanMarr/SqlHydra/blob/main/src/SampleApp/ReaderExample.fs).
