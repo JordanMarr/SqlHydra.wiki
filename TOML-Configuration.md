@@ -16,6 +16,8 @@
 ## Filtering
 Generated tables can be filtered by applying globbing patterns supported by [Glob](https://github.com/kthompson/glob/).
 
+_All filters are case-sensitive!_
+
 ### Examples
 
 #### Include all tables from the `dbo` schema:
