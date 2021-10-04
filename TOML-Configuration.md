@@ -8,6 +8,34 @@
 | cli_mutable | Required | If this argument exists, a `[<CLIMutable>]` attribute will be added to each record. |
 | [readers]  | Optional | This optional section contains settings that apply to the data readers feature. |
 | reader_type | Required | Generates data readers for each table. You can optionally override the default ADO.NET IDataReader type. Ex: "System.Data.SqlClient.SqlDataReader"
-| [filters]  | Optional | This optional section applies schema/table filters using globbing patterns supported by [Glob](https://github.com/kthompson/glob/). |
-| include | Required | A globbing pattern that specifies schemas/tables to include as: "{schema}/{table}"
-| exclude | Required | A globbing pattern that specifies schemas/tables to exclude as: "{schema}/{table}"
+| [filters]  | Optional | This optional section applies schema/table filters using globbing patterns. |
+| include | Required | One or more globbing patterns that specify schemas/tables to include as: "{schema}/{table}"
+| exclude | Required | One or more globbing patterns that specify schemas/tables to exclude as: "{schema}/{table}"
+
+
+## Filtering
+Generated tables can be filtered by applying globbing patterns supported by [Glob](https://github.com/kthompson/glob/).
+
+### Examples
+
+#### Include all tables from the `dbo` schema:
+```
+[filters]
+include = [ "dbo/*" ]
+exclude = [ ]
+```
+
+#### Exclude all tables from the `prod` schema:
+_Note that at least one include is required (includes are applied first, and then excludes are subtracted)._
+```
+[filters]
+include = [ "*" ]
+exclude = [ "prod/*" ]
+```
+
+#### Include all tables that start with "dev" or "test", and exclude tables that contain "123":
+```
+[filters]
+include = [ "*/dev*", "*/test*" ]
+exclude = [ "*/*123*" ]
+```
