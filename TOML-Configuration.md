@@ -6,7 +6,7 @@
 | output | Required | A path to the generated .fs output file (relative paths are valid) |
 | namespace | Required | The namespace of the generated .fs output file |
 | cli_mutable | Required | If this argument exists, a `[<CLIMutable>]` attribute will be added to each record. |
-| [readers]  | Optional | This optional section contains settings that apply to the data readers feature. |
+| [readers]  | Optional | This optional section contains settings that apply to generating a `HydraReader` for your database. (This option should be enabled if you are using the SqlHydra.Query library.) |
 | reader_type | Required | Generates data readers for each table. You can optionally override the default ADO.NET IDataReader type. Ex: "System.Data.SqlClient.SqlDataReader"
 | [filters]  | Optional | This optional section applies schema/table filters using globbing patterns. |
 | include | Required | One or more globbing patterns that specify schemas/tables to include as: "{schema}/{table}"
