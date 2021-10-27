@@ -14,6 +14,7 @@
 
 * If you prefer to use Visual Studio or Rider, you must have the appropriate version of .NET installed (currently `net5.0`, but soon to be `net6.0`).
 * You can manually run `docker-compose` in the `src/.devcontainer` to spin up the database containers.
+* Tests can be run or debugged via Visual Studio Test Explorer.
 
 ### Running Tests Locally
 
