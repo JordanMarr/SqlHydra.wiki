@@ -5,6 +5,12 @@
 * To be able to run the tests, you will first need to manually run the SQL Server install script:
   * To initialize SQL Server after the mssql container spins up, open the mssql CLI via Docker and run bash install.sh.
 
+
+## Running Tests
+
+* From the vs-code terminal, cd to `src/Tests` and execute `dotnet run`.
+* To [focus tests](https://github.com/haf/expecto#focusing-tests)certain tests in Expecto, simply change a `test` or `testTask` to `ftest` or `ftestTask` before executing `dotnet run`.
+
 ## Troubleshooting
 
 #### Problem: Unable to build: Access Denied
