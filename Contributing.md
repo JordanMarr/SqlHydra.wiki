@@ -4,6 +4,7 @@
 * Upon opening the src folder in vs-code, you should be prompted to reopen the project within a devcontainer.
 * To be able to run the tests, you will first need to manually run the SQL Server install script:
   * To initialize SQL Server after the mssql container spins up, open the mssql CLI via Docker and run bash install.sh.
+  * (Please help if you think you can make this script run automatically in the docker file!)
 
 ### Running Tests in devcontainer
 
@@ -14,6 +15,9 @@
 
 * If you prefer to use Visual Studio or Rider, you must have the appropriate version of .NET installed (currently `net5.0`, but soon to be `net6.0`).
 * You can manually run `docker-compose` in the `src/.devcontainer` to spin up the database containers.
+* To be able to run the tests, you will first need to manually run the SQL Server install script:
+  * To initialize SQL Server after the mssql container spins up, open the mssql CLI via Docker and run bash install.sh.
+  * (Please help if you think you can make this script run automatically in the docker file!)
 * Tests can be run or debugged via the Visual Studio Test Explorer.
 
 ### Running Tests Locally
