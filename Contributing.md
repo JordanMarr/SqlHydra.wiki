@@ -8,7 +8,7 @@
 ### Running Tests in devcontainer
 
 * From the vs-code terminal, cd to `src/Tests` and execute `dotnet run`.
-* To [focus tests](https://github.com/haf/expecto#focusing-tests)certain tests in Expecto, simply change a `test` or `testTask` to `ftest` or `ftestTask` before executing `dotnet run`.
+* To [focus](https://github.com/haf/expecto#focusing-tests) certain tests in Expecto, simply change a `test` or `testTask` to `ftest` or `ftestTask` before executing `dotnet run`.
 
 ## Using Visual Studio or Rider
 
