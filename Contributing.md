@@ -3,7 +3,7 @@
 * To run the code within a devcontainer, you will need vs-code with the Remote-Containers extension installed.
 * Upon opening the src folder in vs-code, you should be prompted to reopen the project within a devcontainer.
 * To be able to run the tests, you will first need to manually run the SQL Server install script:
-  * To initialize SQL Server after the mssql container spins up, open the mssql CLI via Docker and run bash install.sh.
+  * To initialize SQL Server after the mssql container spins up, open the mssql CLI via Docker and run `bash install.sh`.
   * (Please help if you think you can make this script run automatically in the docker file!)
 
 ### Running Tests in devcontainer
