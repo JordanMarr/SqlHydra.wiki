@@ -49,5 +49,12 @@ All column filter patterns must contain a `.`.
 ```
 [filters]
 include = [ "*.*" ]
-exclode = [ "dbo/Person.FName", "dbo/Person.LName" ]
+exclude = [ "dbo/Person.FName", "dbo/Person.LName" ]
+```
+
+#### Exclude any column in any schema/table that starts with an `_`.
+```
+[filters]
+include = [ "*.*" ]
+exclude = [ "*._*" ]
 ```
