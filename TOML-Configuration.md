@@ -18,7 +18,7 @@ Generated tables can be filtered by applying globbing patterns supported by [Glo
 
 _All filters are case-sensitive!_
 
-### Table Filter Examples
+### Table Filters
 
 #### Include all tables from the `dbo` schema:
 ```
@@ -42,8 +42,9 @@ include = [ "*/dev*", "*/test*" ]
 exclude = [ "*/*123*" ]
 ```
 
-### Column Filter Examples
-All column filter patterns must contain a `.`. 
+### Column Filters
+All column filter patterns must contain a `.` to separate the table from the column. 
+
 
 #### Exclude dbo.Person.FName and dbo.Person.LName columns:
 ```
