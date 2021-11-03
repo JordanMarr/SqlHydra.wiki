@@ -43,9 +43,11 @@ exclude = [ "*/*123*" ]
 ```
 
 ### Column Filter Examples
-Column filter patterns must contain a `.`. 
+All column filter patterns must contain a `.`. 
 
 #### Exclude dbo.Person.FName and dbo.Person.LName columns:
+```
 [filters]
 include = [ "*.*" ]
 exclode = [ "dbo/Person.FName", "dbo/Person.LName" ]
+```
