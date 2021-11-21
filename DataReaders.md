@@ -111,13 +111,16 @@ If you want to use a different ADO.NET provider, you can override the generated 
 [Examples of using SqlHydra generated records and data readers with SqlHydra.Query](https://github.com/JordanMarr/SqlHydra#sqlhydraquery-).
 
 ### ADO.NET
-[Examples of using SqlHydra generated records and data readers with ADO.NET](https://github.com/JordanMarr/SqlHydra/blob/main/src/SampleApp/ReaderExample.fs).
+[Examples of using SqlHydra generated types with ADO.NET](https://github.com/JordanMarr/SqlHydra/blob/main/src/SampleApp/ReaderExample.fs).
 
 ### Donald
-[Examples of using SqlHydra generated records and data readers with Donald](https://github.com/JordanMarr/SqlHydra/blob/main/src/SampleApp/DonaldExample.fs).
+[Examples of using SqlHydra generated types with Donald](https://github.com/JordanMarr/SqlHydra/blob/main/src/SampleApp/DonaldExample.fs).
 
 ### Dapper.FSharp
-[Examples of using SqlHydra generated records with Dapper.FSharp](https://github.com/JordanMarr/SqlHydra/blob/main/src/SampleApp/DapperFSharpExample.fs).
+[Examples of using SqlHydra generated types with Dapper.FSharp](https://github.com/JordanMarr/SqlHydra/blob/main/src/SampleApp/DapperFSharpExample.fs).
+
+### Dapper
+[Examples of using SqlHydra generated types with Dapper](https://github.com/JordanMarr/SqlHydra/blob/main/src/SampleApp/DonaldExample.fs).
 
 After creating SqlHydra, I was trying to find the perfect ORM to complement SqlHyda's generated records.
 Ideally, I wanted to find a library with 
