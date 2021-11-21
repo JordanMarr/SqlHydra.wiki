@@ -120,7 +120,7 @@ If you want to use a different ADO.NET provider, you can override the generated 
 [Examples of using SqlHydra generated types with Dapper.FSharp](https://github.com/JordanMarr/SqlHydra/blob/main/src/SampleApp/DapperFSharpExample.fs).
 
 ### Dapper
-[Examples of using SqlHydra generated types with Dapper](https://github.com/JordanMarr/SqlHydra/blob/main/src/SampleApp/DonaldExample.fs).
+[Examples of using SqlHydra generated types with Dapper](https://github.com/JordanMarr/SqlHydra/blob/main/src/SampleApp/DapperExample.fs).
 
 After creating SqlHydra, I was trying to find the perfect ORM to complement SqlHyda's generated records.
 Ideally, I wanted to find a library with 
