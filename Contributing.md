@@ -24,6 +24,26 @@
 
 * To run the tests locally (not in devcontainer), you must use the `DebugLocal` Solution Configuration. This is because the docker containers have different ports specified for running local than they do in the devcontainer (to avoid port conflicts).
 
+## Adding New Database Tables
+
+When contributing a bug fix or new feature that requires a custom table, you will need to add the table definition to the .sql build script for the targeted database. Then you will need to rebuild the docker container for the targeted database to run the updated script.
+
+### SQL Server: 
+1) Add table to: `src/.devcontainer/mssql/install.sql`
+2) Run `docker-compose up --build mssql` from the `src/.devcontainer` folder.
+
+### PostgreSQL: 
+1) Add table to: `src/.devcontainer/postgresql/install.sql`
+2) Run `docker-compose up --build postgresql` from the `src/.devcontainer` folder.
+
+### Oracle:
+1) Add a new sql file to: `src/.devcontainer/oracle/oracle-sample-database/` folder.
+2) Edit runOracle.sh to add a new .sql file (near the bottom of the file).
+3) Run `docker-compose up --build oracle` from the `src/.devcontainer` folder.
+
+### Sqlite: 
+1) Edit the Sqlite database file at: `src/Tests/TestData/AdventureWorksLT.db`.
+
 ## Troubleshooting
 
 #### Problem: Unable to build in devcontainer: Access Denied
