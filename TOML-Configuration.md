@@ -18,11 +18,13 @@
 The SqlHydra CLI will check for a TOML config file. If not found, it will begin a wizard that will create a TOML file for you.
 Rather than asking you for each individual configuration file, the wizard will only ask for the required options, and then will ask you to select a "use case" for the generated code. The wizard will choose the base options depending on your selected use case.
 
-### Use Cases
-SqlHydra supports three different use cases:
-* SqlHydra.Query Integration (default) - This option generates records that include custom integration for use with `SqlHydra.Query` including metadata attributes and the `HydraReader` class. You must reference the `SqlHydra.Query` package when using this option.
-* Other data library - This option is for generating records that can be used with other data access libraries, including Dapper.FSharp, Donald, Npgsql.FSharp, ADO.NET, and many others. Custom attributes and the `HydraReader` class will be excluded. 
-* Standalone - This option generates the table records and the `HydraReader` but excludes any custom metadata attributes.
+
+
+Use Case | Description
+-- | --
+SqlHydra.Query Integration (default) | This option generates records that include custom integration for use   with `SqlHydra.Query` including metadata attributes and the `HydraReader`   class. You must reference the `SqlHydra.Query` package when using this   option.
+Other data library | This option is for generating records that can be used with other data   access libraries, including Dapper.FSharp, Donald, Npgsql.FSharp, ADO.NET,   and many others. Custom attributes and the `HydraReader` class will be   excluded.
+Standalone | This option generates the table records and the `HydraReader` but   excludes any custom metadata attributes.
 
 
 #### This table shows which features are configured for each use case.
