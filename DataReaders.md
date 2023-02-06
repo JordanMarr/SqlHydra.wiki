@@ -141,7 +141,6 @@ Between the two, you can have strongly typed access to your database:
 module SampleApp.DapperFSharpExample
 open System.Data
 open Microsoft.Data.SqlClient
-open Dapper.FSharp.LinqBuilders
 open Dapper.FSharp.MSSQL
 open SampleApp.AdventureWorks // Generated Types
 
