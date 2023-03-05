@@ -1,16 +1,17 @@
 
 | Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Required | Description |
 | -------- | ----- | ------- |
-| [general]  | Required | This section contains general settings. |
+| **[general]**  | Required | This section contains general settings. |
 | connection | Required | The database connection string |
 | output | Required | A path to the generated .fs output file (relative paths are valid) |
 | namespace | Required | The namespace of the generated .fs output file |
 | cli_mutable | Optional | If this argument exists, a `[<CLIMutable>]` attribute will be added to each record. Defaults to `true`. |
-| [sqlhydra_query_integration] | Optional | This section contains settings that are used when integrating with `SqlHydra.Query`. |
+| **[sqlhydra_query_integration]** | Optional | This section contains settings that are used when integrating with `SqlHydra.Query`. |
 | provider_db_type_attributes | Optional | This field generates metadata attributes used by `SqlHydra.Query`. Defaults to `true`.
-| [readers]  | Optional | This optional section contains settings that apply to generating a `HydraReader` for your database. (This option should be enabled if you are using the SqlHydra.Query library.) |
+| table_declarations | Optional | If true, a table declaration/binding will be generated for each table record that can be used in query `for` and `join` clauses. NOTE: This was added in SqlHydra v1.2, so you may need to manually add this field if you are upgrading from an older version.
+| **[readers]**  | Optional | This optional section contains settings that apply to generating a `HydraReader` for your database. (This option should be enabled if you are using the SqlHydra.Query library.) |
 | reader_type | Required | Generates data readers for each table. You can optionally override the default ADO.NET `IDataReader` type. Ex: "System.Data.SqlClient.SqlDataReader"
-| [filters]  | Optional | This optional section applies schema/table filters using globbing patterns. |
+| **[filters]**  | Optional | This optional section applies schema/table filters using globbing patterns. |
 | include | Required | One or more globbing patterns that specify schemas/tables to include as: "{schema}/{table}"
 | exclude | Required | One or more globbing patterns that specify schemas/tables to exclude as: "{schema}/{table}"
 
@@ -33,8 +34,7 @@ Standalone | This option generates the table records and the `HydraReader` but  
 -- | -- | -- | --
 Strongly Typed `HydraReader` | ✔️  | ❌  | ✔️
 DbProvider Attributes | ✔️ | ❌ | ❌
-Tables Modules | ✔️ | ❌ | ❌
-Functions Modules | ✔️ | ❌ | ❌
+Table Declarations | ✔️ | ❌ | ❌
 CLIMutable Attribute | ✔️ | ❔ | ✔️
 
 
