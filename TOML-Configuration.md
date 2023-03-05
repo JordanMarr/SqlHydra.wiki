@@ -35,7 +35,7 @@ Standalone | This option generates the table records and the `HydraReader` but  
 Strongly Typed `HydraReader` | ✔️  | ❌  | ✔️
 DbProvider Attributes | ✔️ | ❌ | ❌
 Table Declarations | ✔️ | ❌ | ❌
-CLIMutable Attribute | ✔️ | ❔ | ✔️
+CLIMutable Attribute | ✔️ | ✔️ | ✔️
 
 
 ## Filtering
