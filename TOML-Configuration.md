@@ -14,6 +14,7 @@
 | **[filters]**  | Optional | This optional section applies schema/table filters using globbing patterns. |
 | include | Required | One or more globbing patterns that specify schemas/tables to include as: "{schema}/{table}"
 | exclude | Required | One or more globbing patterns that specify schemas/tables to exclude as: "{schema}/{table}"
+| restrictions | Optional | Allows you to provide [schema restrictions](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/schema-restrictions) to the ADO.NET `GetSchema` method to pre-filter your schema data. (This feature is to help pre-filter very large databases.)
 
 ## Generating TOML File
 The SqlHydra CLI will check for a TOML config file. If not found, it will begin a wizard that will create a TOML file for you.
@@ -46,7 +47,7 @@ _All filters are case-sensitive!_
 ### Table Filters
 
 #### Include all tables from the `dbo` schema:
-```
+```toml
 [filters]
 include = [ "dbo/*" ]
 exclude = [ ]
@@ -54,14 +55,14 @@ exclude = [ ]
 
 #### Exclude all tables from the `prod` schema:
 _Note that at least one include is required (includes are applied first, and then excludes are subtracted)._
-```
+```toml
 [filters]
 include = [ "*" ]
 exclude = [ "prod/*" ]
 ```
 
 #### Include all tables that start with "dev" or "test", and exclude tables that contain "123":
-```
+```toml
 [filters]
 include = [ "*/dev*", "*/test*" ]
 exclude = [ "*/*123*" ]
@@ -72,15 +73,32 @@ All column filter patterns must contain a `.` to separate the table from the col
 
 
 #### Exclude dbo.Person.FName and dbo.Person.LName columns:
-```
+```toml
 [filters]
 include = [ "*.*" ]
 exclude = [ "dbo/Person.FName", "dbo/Person.LName" ]
 ```
 
 #### Exclude any column in any schema/table that starts with an `_`.
-```
+```toml
 [filters]
 include = [ "*.*" ]
 exclude = [ "*._*" ]
 ```
+
+### Schema Restrictions
+This feature allows you to pass [schema restrictions](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/schema-restrictions) filters to pre-filter the `GetSchema` query results. 
+
+For example, the following restrictions will pre-filter when pulling "Tables", "Views" and "Columns" so that only items in the "SalesLT" schema are returned.
+
+```toml
+[filters]
+include = [ "*" ] 
+exclude = [ ]
+restrictions = { Tables = [ "SalesLT" ], Views = [ "SalesLT" ], Columns = [ "SalesLT" ] }
+```
+
+NOTES:
+* Please review the "schema restrictions" documentation for the data provider you are using for the expected format.
+* Some configurations require passing a null value in the array. Since TOML doesn't support `null`, you will need to use an empty string `""` instead.
+* "Schema restrictions" are not very configurable. For example, it is not possible to pass more than one schema, table or column, and wildcards are not supported. However, this can be a useful feature for pre-filtering a large database to only include a single schema. For most applications, you should use `include` and `exclude` glob patterns to post-filter the queried schemas, tables and columns, as this provides much more flexibility.
