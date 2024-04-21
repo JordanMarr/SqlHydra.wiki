@@ -7,6 +7,7 @@
 | namespace | Required | The namespace of the generated .fs output file |
 | cli_mutable | Optional | If this argument exists, a `[<CLIMutable>]` attribute will be added to each record. Defaults to `true`. |
 | mutable_properties | Optional | Generates all table records with mutable properties. Defaults to `false`. |
+| nullable_property_type | Optional | Generates nullable columns as either `"Option"` or `"Nullable"`. Defaults to `"Option"`. |
 | **[sqlhydra_query_integration]** | Optional | This section contains settings that are used when integrating with `SqlHydra.Query`. |
 | provider_db_type_attributes | Optional | This field generates metadata attributes used by `SqlHydra.Query`. Defaults to `true`.
 | table_declarations | Optional | If true, a table declaration/binding will be generated for each table record that can be used in query `for` and `join` clauses. NOTE: This was added in SqlHydra v1.2, so you may need to manually add this field if you are upgrading from an older version.
